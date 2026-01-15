@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct moviesOefExApp: App {
+    @State var movieDS = MovieDataStore()
+    @State var pathStore = PathStore()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().environment(movieDS).environment(pathStore)
         }
     }
 }
